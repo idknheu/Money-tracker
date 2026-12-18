@@ -27,7 +27,7 @@ const spent=(c,m=cm())=>inM(m).filter(x=>x.type=='expense'&&x.cat==c).reduce((s,
 const over=()=>Object.keys(S.budgets).filter(c=>spent(c)>S.budgets[c]);
 const pct=(a,b)=>b>0?Math.min(100,a/b*100):0;
 function go(v){view=v;armed=null;render();scrollTo(0,0)}
-function render(){charts.forEach(c=>c.destroy());charts=[];document.documentElement.dataset.theme=S.theme;
+function render(){charts.forEach(c=>c.destroy());charts=[];document.documentElement.dataset.theme=S.theme;document.documentElement.dataset.accent=S.accent||'blue';
 $('#nav').innerHTML=NAV.map(([k,l])=>`<button class="${view==k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
 $('#main').innerHTML={dash:vDash,tx:vTx,stats:vStats,bud:vBud,goals:vGoals,rec:vRec,set:vSet}[view]();
 if(view=='dash')monthly('c1',6);if(view=='tx')list();if(view=='stats')statCharts()}
